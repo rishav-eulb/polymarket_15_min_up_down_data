@@ -1,0 +1,53 @@
+[package]
+name = "polymarket_data_collector"
+version = "0.1.0"
+edition = "2021"
+description = "Polymarket LOB and trade data collector with Parquet storage"
+authors = ["HFT Team"]
+
+[dependencies]
+# Arrow and Parquet for data storage
+arrow = { version = "54", features = ["ipc", "json"] }
+parquet = { version = "54", features = ["async"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full", "sync", "macros", "rt-multi-thread"] }
+futures = "0.3"
+
+# WebSocket
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Fast float parsing
+fast-float2 = "0.2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Configuration
+dotenvy = "0.15"
+
+# REST client for initial market discovery
+reqwest = { version = "0.12", features = ["json"] }
+
+# Polymarket SDK (local path)
+polymarket-client-sdk = { path = "../rs-clob-client" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "data_collector"
+path = "src/main.rs"
+
